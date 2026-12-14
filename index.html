@@ -1,94 +1,176 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<title>GS Barbearia | Nova Iguaçu (prévia)</title>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<title>GS Barbearia | Agende seu horário (prévia)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{--fundo:#e9ebec;--texto:#15181a;--suave:#545d62;--placa:#fff;--linha:#c3c9cc;--lona:#121314;--branco:#f7f8f8;--zap:#0f7a45}
-@media(prefers-color-scheme:dark){:root{--fundo:#1b1f22;--texto:#f1f3f4;--suave:#a7b0b5;--placa:#24292d;--linha:#3b4349;--lona:#0c0d0e}}
+:root{--bg:#f3f5f8;--card:#fff;--tx:#0e1220;--mut:#596176;--ln:#dde1ea;--ac:#2449f5}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1017;--card:#171c28;--tx:#f3f5fa;--mut:#9aa4bb;--ln:#283044;--ac:#4a6cff}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--fundo);color:var(--texto);font:400 17px/1.55 Barlow,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1}
-.aviso{background:#ffd84d;color:#1a1a1a;font-size:14px;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 16px 6px}
-header{background:var(--lona);color:var(--branco);text-align:center;padding:48px 20px 44px}
-h1{font-size:clamp(64px,22vw,140px);font-weight:900}
-h1 span{display:block;font-size:.34em;font-weight:700}
-header p{margin:14px auto 24px;max-width:30ch}
-.franja{height:16px;background:radial-gradient(circle at 16px 0,var(--lona) 15px,transparent 16px) 0 0/32px 16px}
-.btn{display:inline-block;background:var(--zap);color:#fff;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:6px}
-a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
-main{max-width:620px;margin:auto;padding:0 20px}
-section{margin-top:44px}
-h2{font-size:38px;margin-bottom:14px}
-.vidro{background:var(--placa);border:2px solid var(--texto);border-radius:4px;padding:6px 18px}
-.servico{display:flex;align-items:baseline;gap:10px;padding:15px 0;color:inherit;text-decoration:none}
-.servico i{flex:1;border-bottom:2px dotted var(--linha)}
-.servico b{font-size:19px;white-space:nowrap}
-.dica{color:var(--suave);font-size:15px;margin-top:8px}
-.hora{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--linha)}
-#status{font-weight:600;margin-bottom:8px}
-ul{padding-left:20px}
-.links a{color:inherit;font-weight:600;display:inline-block;margin:12px 18px 0 0}
-footer{margin-top:48px;padding:28px 20px;text-align:center;background:var(--lona);color:var(--branco);font-size:14px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 Archivo,Arial,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2{font-stretch:125%;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:30px;margin-bottom:6px}
+a{color:inherit}
+.sub{color:var(--mut);margin-bottom:18px}
+.demo{background:#ffd84d;color:#111;font-size:13px;text-align:center;padding:calc(5px + env(safe-area-inset-top)) 12px 5px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:var(--bg);border-bottom:1px solid var(--ln)}
+nav b{font-stretch:125%;font-weight:900;font-size:20px}
+.btn{border:0;border-radius:99px;background:var(--ac);color:#fff;font:700 16px Archivo,sans-serif;padding:13px 22px;text-decoration:none;cursor:pointer;display:inline-block;text-align:center}
+.hero{position:relative;min-height:540px;display:flex;align-items:flex-end;margin:12px;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,#2449f5,#0d1017 60%,#c81e3a);color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,#000d)}
+.hero div{position:relative;z-index:1;padding:26px 22px}
+h1{font-size:clamp(46px,13vw,88px);margin:14px 0}
+.tag{display:inline-block;background:#fff;color:#111;border-radius:99px;padding:5px 13px;font-size:14px;font-weight:700}
+main{max-width:720px;margin:auto}
+section{padding:34px 18px 0}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bento div{background:var(--card);border-radius:22px;padding:18px;color:var(--mut)}
+.bento b{display:block;color:var(--tx);font-size:28px;font-stretch:125%}
+.bento .big{grid-column:span 2;background:var(--ac);color:#fff}
+.big b{color:#fff;font-size:52px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.look{flex:0 0 74%;max-width:300px;height:360px;scroll-snap-align:start;position:relative;border:0;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#39425c,#10131c);color:#fff;text-align:left;font:800 22px Archivo,sans-serif;cursor:pointer}
+.look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.look span{position:absolute;left:0;right:0;bottom:0;padding:50px 18px 16px;background:linear-gradient(transparent,#000d)}
+.look small{display:block;font-size:14px;font-weight:400}
+.ba{position:relative;height:420px;border-radius:24px;overflow:hidden;background:#222a3d;--p:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .antes{filter:grayscale(1) brightness(.6) blur(1px);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba:focus-within{outline:3px solid var(--ac)}
+.ba em{position:absolute;top:12px;background:#000a;color:#fff;border-radius:99px;padding:4px 12px;font-style:normal}
+.box{background:var(--card);border-radius:26px;padding:20px}
+.box h3{font-size:16px;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ln);background:transparent;color:var(--tx);border-radius:14px;padding:11px 14px;font:600 15px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+input[type=text]{width:100%;margin:18px 0 12px;padding:14px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:16px Archivo,sans-serif}
+.box .btn{width:100%}
+#erro{color:#e5484d;font-weight:700;margin-bottom:8px}
+details{background:var(--card);border-radius:16px;padding:16px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+iframe{width:100%;height:260px;border:0;border-radius:24px;margin-bottom:14px}
+.barra{position:fixed;z-index:6;left:12px;right:12px;bottom:0;margin-bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:7px;box-shadow:0 8px 30px #0005;max-width:520px;margin-inline:auto}
+.barra .btn{flex:1}
+.barra .zap{background:#11804a}
 </style>
 </head>
 <body>
-<div class="aviso">Prévia demonstrativa criada pela RD Digital. Este não é o site oficial.</div>
-<header>
-  <h1>GS<span>BARBEARIA</span></h1>
-  <p>Corte e barba no Jardim da Viga, Nova Iguaçu. Nota 5,0 em 82 avaliações no Google.</p>
-  <a class="btn zap" data-msg="Olá! Quero agendar um horário." href="#">Agendar pelo WhatsApp</a>
-</header>
-<div class="franja"></div>
+<div class="demo">Prévia demonstrativa da RD Digital. Não é o site oficial.</div>
+<nav><b>GS Barbearia</b><a class="btn" href="#agendar">Agendar</a></nav>
 <main>
-  <section>
-    <h2>Serviços e preços</h2>
-    <div class="vidro">
-      <a class="servico zap" data-msg="Olá! Quero agendar um corte." href="#"><span>Corte</span><i></i><b>R$ 35</b></a>
-      <a class="servico zap" data-msg="Olá! Quero agendar corte e barba." href="#"><span>Corte e barba</span><i></i><b>R$ 60</b></a>
-      <a class="servico zap" data-msg="Olá! Quero agendar a barba." href="#"><span>Barba</span><i></i><b>R$ 30</b></a>
-      <a class="servico zap" data-msg="Olá! Quero fazer a sobrancelha." href="#"><span>Sobrancelha</span><i></i><b>R$ 5</b></a>
-    </div>
-    <p class="dica">Toque no serviço para agendar.</p>
-  </section>
-  <section>
-    <h2>Horários</h2>
-    <p id="status"></p>
-    <div class="hora"><span>Terça a sexta</span><span>10h às 20h</span></div>
-    <div class="hora"><span>Sábado</span><span>10h às 18h</span></div>
-    <div class="hora"><span>Domingo e segunda</span><span>Fechado</span></div>
-  </section>
-  <section>
-    <h2>Na cadeira</h2>
-    <ul>
-      <li>Ambiente climatizado</li>
-      <li>Cafezinho enquanto espera</li>
-      <li>Cortes sociais e americanos</li>
-    </ul>
-  </section>
-  <section class="links">
-    <h2>Onde estamos</h2>
-    <p>Estr. Dep. Darcílio Ayres Raunheitti, 1105, Jardim da Viga, Nova Iguaçu, RJ</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=GS+Barbearia+Nova+Igua%C3%A7u" target="_blank" rel="noopener">Abrir no mapa</a>
-    <a href="https://instagram.com/gs_barbearia" target="_blank" rel="noopener">@gs_barbearia</a>
-  </section>
+<header class="hero">
+  <img src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Barbeiro atendendo um cliente" onerror="this.remove()">
+  <div><span class="tag" id="status"></span><h1>Seu corte, na sua hora.</h1><p>Escolha o serviço, o dia e o horário em menos de um minuto.</p><br><a class="btn" href="#agendar">Reservar minha cadeira</a></div>
+</header>
+
+<section class="bento">
+  <div class="big"><b>5,0 ★</b>82 avaliações no Google</div>
+  <div><b>Ter–Sáb</b>a partir das 10h</div>
+  <div><b>R$ 35</b>corte</div>
+  <div><b>Clima</b>ambiente climatizado</div>
+  <div><b>Café</b>enquanto você espera</div>
+</section>
+
+<section>
+  <h2>Escolha seu estilo</h2><p class="sub">Arraste e toque para reservar.</p>
+  <div class="rail" id="looks"></div>
+</section>
+
+<section>
+  <h2>Antes e depois</h2><p class="sub">Arraste na foto. Exemplo ilustrativo até entrarem as fotos reais.</p>
+  <div class="ba" id="ba">
+    <img src="https://images.pexels.com/photos/3998455/pexels-photo-3998455.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Depois" onerror="this.remove()">
+    <img class="antes" src="https://images.pexels.com/photos/3998455/pexels-photo-3998455.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Antes" onerror="this.remove()">
+    <i></i><em style="left:12px">Antes</em><em style="right:12px">Depois</em>
+    <input type="range" value="50" aria-label="Comparar antes e depois" oninput="ba.style.setProperty('--p',this.value+'%')">
+  </div>
+</section>
+
+<section id="agendar">
+  <h2>Agende agora</h2><p class="sub">Você confirma pelo WhatsApp.</p>
+  <div class="box">
+    <h3>Serviço</h3><div class="chips" id="serv"></div>
+    <h3>Dia</h3><div class="chips" id="dias"></div>
+    <h3>Horário</h3><div class="chips" id="horas"></div>
+    <input type="text" id="nome" placeholder="Seu nome" aria-label="Seu nome">
+    <p id="erro" role="alert"></p>
+    <button class="btn" id="ok">Pedir horário no WhatsApp</button>
+  </div>
+</section>
+
+<section>
+  <h2>Clube GS</h2><p class="sub">Plano mensal para manter o corte sempre em dia.</p>
+  <a class="btn zap" href="https://wa.me/5521976415436?text=Quero%20saber%20sobre%20o%20Clube%20GS" target="_blank" rel="noopener">Quero saber mais</a>
+</section>
+
+<section>
+  <h2>Dúvidas</h2><br>
+  <details><summary>Quais são os horários?</summary>Terça a sexta, das 10h às 20h. Sábado, das 10h às 18h.</details>
+  <details><summary>O horário já fica garantido?</summary>A barbearia confirma pelo WhatsApp.</details>
+</section>
+
+<section>
+  <h2>Como chegar</h2><p class="sub">Estr. Dep. Darcílio Ayres Raunheitti, 1105, Jardim da Viga, Nova Iguaçu</p>
+  <iframe title="Mapa" loading="lazy" src="https://maps.google.com/maps?q=GS%20Barbearia%20Nova%20Igua%C3%A7u&output=embed"></iframe>
+  <a class="btn" href="https://instagram.com/gs_barbearia" target="_blank" rel="noopener">Ver no Instagram</a>
+</section>
 </main>
-<footer>WhatsApp (21) 97641-5436</footer>
+<div class="barra">
+  <a class="btn zap" href="https://wa.me/5521976415436" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="#agendar" id="total">Agendar</a>
+</div>
 <script>
-document.querySelectorAll(".zap").forEach(a=>{
-  a.href="https://wa.me/5521976415436?text="+encodeURIComponent(a.dataset.msg);
-  a.target="_blank";a.rel="noopener";
-});
+const $=id=>document.getElementById(id);
+const precos={"Corte":35,"Corte e barba":60,"Barba":30,"Sobrancelha":5};
+const sel=new Set();let dia=null,hora=null;
 const agora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
-const d=agora.getDay(),h=agora.getHours();
-const fim=d>=2&&d<=5?20:d===6?18:0;
-document.getElementById("status").textContent=fim&&h>=10&&h<fim?"Aberto agora":"Fechado agora";
+const fim=d=>d.getDay()===6?18:d.getDay()>=2?20:0;
+const horas=d=>{const l=[];for(let h=10;h<fim(d);h++)if(d.toDateString()!==agora.toDateString()||h>agora.getHours())l.push(h+":00");return l};
+const dias=[];
+for(let i=0;dias.length<6;i++){const d=new Date(agora);d.setDate(d.getDate()+i);if(horas(d).length)dias.push(d)}
+$("status").textContent=agora.getHours()>=10&&agora.getHours()<fim(agora)?"Aberto agora":"Agende para os próximos dias";
+
+function chips(el,itens,ativo,acao){
+  el.replaceChildren(...itens.map(([texto,valor])=>{
+    const b=document.createElement("button");
+    b.className="chip";b.textContent=texto;b.setAttribute("aria-pressed",ativo(valor));
+    b.onclick=()=>{acao(valor);tela()};return b}));
+}
+function escolher(s){
+  if(sel.has(s))return sel.delete(s);
+  if(s==="Corte e barba"){sel.delete("Corte");sel.delete("Barba")}
+  else if(s==="Corte"||s==="Barba")sel.delete("Corte e barba");
+  sel.add(s);
+}
+const soma=()=>[...sel].reduce((t,s)=>t+precos[s],0);
+function tela(){
+  chips($("serv"),Object.keys(precos).map(s=>[s+" · R$ "+precos[s],s]),s=>sel.has(s),escolher);
+  chips($("dias"),dias.map(d=>[d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"}),d]),d=>d===dia,d=>{dia=d;hora=null});
+  if(dia)chips($("horas"),horas(dia).map(h=>[h,h]),h=>h===hora,h=>hora=h);
+  else $("horas").textContent="Escolha um dia primeiro.";
+  $("total").textContent=sel.size?"Agendar · R$ "+soma():"Agendar";
+  $("erro").textContent="";
+}
+$("ok").onclick=()=>{
+  if(!sel.size||!dia||!hora){$("erro").textContent="Escolha serviço, dia e horário.";return}
+  const msg=`Olá! Sou ${$("nome").value||"cliente do site"}. Quero ${[...sel].join(" + ")} em ${dia.toLocaleDateString("pt-BR")} às ${hora}. Total: R$ ${soma()}.`;
+  window.open("https://wa.me/5521976415436?text="+encodeURIComponent(msg),"_blank");
+};
+[["Degradê",1813272],["Barba alinhada",3998455],["Acabamento na máquina",4625615]].forEach(([nome,id])=>{
+  const b=document.createElement("button");b.className="look";
+  b.innerHTML=`<img src="https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" onerror="this.remove()"><span>${nome}<small>Reservar</small></span>`;
+  b.onclick=()=>{sel.add(nome.startsWith("Barba")?"Barba":"Corte");sel.delete("Corte e barba");tela();$("agendar").scrollIntoView()};
+  $("looks").append(b);
+});
+tela();
 </script>
 </body>
 </html>
