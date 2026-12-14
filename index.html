@@ -1,1 +1,94 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>GS Barbearia | Nova Iguaçu (prévia)</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#e9ebec;--texto:#15181a;--suave:#545d62;--placa:#fff;--linha:#c3c9cc;--lona:#121314;--branco:#f7f8f8;--zap:#0f7a45}
+@media(prefers-color-scheme:dark){:root{--fundo:#1b1f22;--texto:#f1f3f4;--suave:#a7b0b5;--placa:#24292d;--linha:#3b4349;--lona:#0c0d0e}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font:400 17px/1.55 Barlow,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1}
+.aviso{background:#ffd84d;color:#1a1a1a;font-size:14px;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 16px 6px}
+header{background:var(--lona);color:var(--branco);text-align:center;padding:48px 20px 44px}
+h1{font-size:clamp(64px,22vw,140px);font-weight:900}
+h1 span{display:block;font-size:.34em;font-weight:700}
+header p{margin:14px auto 24px;max-width:30ch}
+.franja{height:16px;background:radial-gradient(circle at 16px 0,var(--lona) 15px,transparent 16px) 0 0/32px 16px}
+.btn{display:inline-block;background:var(--zap);color:#fff;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:6px}
+a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+main{max-width:620px;margin:auto;padding:0 20px}
+section{margin-top:44px}
+h2{font-size:38px;margin-bottom:14px}
+.vidro{background:var(--placa);border:2px solid var(--texto);border-radius:4px;padding:6px 18px}
+.servico{display:flex;align-items:baseline;gap:10px;padding:15px 0;color:inherit;text-decoration:none}
+.servico i{flex:1;border-bottom:2px dotted var(--linha)}
+.servico b{font-size:19px;white-space:nowrap}
+.dica{color:var(--suave);font-size:15px;margin-top:8px}
+.hora{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--linha)}
+#status{font-weight:600;margin-bottom:8px}
+ul{padding-left:20px}
+.links a{color:inherit;font-weight:600;display:inline-block;margin:12px 18px 0 0}
+footer{margin-top:48px;padding:28px 20px;text-align:center;background:var(--lona);color:var(--branco);font-size:14px}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia demonstrativa criada pela RD Digital. Este não é o site oficial.</div>
+<header>
+  <h1>GS<span>BARBEARIA</span></h1>
+  <p>Corte e barba no Jardim da Viga, Nova Iguaçu. Nota 5,0 em 82 avaliações no Google.</p>
+  <a class="btn zap" data-msg="Olá! Quero agendar um horário." href="#">Agendar pelo WhatsApp</a>
+</header>
+<div class="franja"></div>
+<main>
+  <section>
+    <h2>Serviços e preços</h2>
+    <div class="vidro">
+      <a class="servico zap" data-msg="Olá! Quero agendar um corte." href="#"><span>Corte</span><i></i><b>R$ 35</b></a>
+      <a class="servico zap" data-msg="Olá! Quero agendar corte e barba." href="#"><span>Corte e barba</span><i></i><b>R$ 60</b></a>
+      <a class="servico zap" data-msg="Olá! Quero agendar a barba." href="#"><span>Barba</span><i></i><b>R$ 30</b></a>
+      <a class="servico zap" data-msg="Olá! Quero fazer a sobrancelha." href="#"><span>Sobrancelha</span><i></i><b>R$ 5</b></a>
+    </div>
+    <p class="dica">Toque no serviço para agendar.</p>
+  </section>
+  <section>
+    <h2>Horários</h2>
+    <p id="status"></p>
+    <div class="hora"><span>Terça a sexta</span><span>10h às 20h</span></div>
+    <div class="hora"><span>Sábado</span><span>10h às 18h</span></div>
+    <div class="hora"><span>Domingo e segunda</span><span>Fechado</span></div>
+  </section>
+  <section>
+    <h2>Na cadeira</h2>
+    <ul>
+      <li>Ambiente climatizado</li>
+      <li>Cafezinho enquanto espera</li>
+      <li>Cortes sociais e americanos</li>
+    </ul>
+  </section>
+  <section class="links">
+    <h2>Onde estamos</h2>
+    <p>Estr. Dep. Darcílio Ayres Raunheitti, 1105, Jardim da Viga, Nova Iguaçu, RJ</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=GS+Barbearia+Nova+Igua%C3%A7u" target="_blank" rel="noopener">Abrir no mapa</a>
+    <a href="https://instagram.com/gs_barbearia" target="_blank" rel="noopener">@gs_barbearia</a>
+  </section>
+</main>
+<footer>WhatsApp (21) 97641-5436</footer>
+<script>
+document.querySelectorAll(".zap").forEach(a=>{
+  a.href="https://wa.me/5521976415436?text="+encodeURIComponent(a.dataset.msg);
+  a.target="_blank";a.rel="noopener";
+});
+const agora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+const d=agora.getDay(),h=agora.getHours();
+const fim=d>=2&&d<=5?20:d===6?18:0;
+document.getElementById("status").textContent=fim&&h>=10&&h<fim?"Aberto agora":"Fechado agora";
+</script>
+</body>
+</html>
